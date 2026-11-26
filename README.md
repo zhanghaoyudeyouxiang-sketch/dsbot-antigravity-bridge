@@ -17,7 +17,7 @@
 ## 核心能力
 
 - **零 DS Bot Token 消耗**：在 `llm/stream` 拦截专属机器人请求，直接转发给本机 Antigravity 执行，原样回传完整回复，无中转模型压缩或转述失真。
-- **双向图片与文件支持（含 PDF / Office / 图表）**：
+- **图片与文件支持（含 PDF / Office / 图表）**：
   - **DS Bot → Antigravity**：在 DS Bot 发送的图片或文件附件会自动导出至 `attachments/<msgId>/` 并提示 Antigravity 用 `read_file` 读取。
   - **Antigravity → DS Bot**：支持 Markdown 内嵌图片 `![说明](<路径>)` 与 `write_reply.py --file` 原生交付卡片（桌面端预览/打开，手机端下载）。
 - **多轮上下文与新会话隔离**：自动维护 `dsbotSessionId ↔ Antigravity conversationId` 映射；支持私聊与群聊（`@Antigravity`）独立上下文；空闲超 6 小时自动开新对话。
