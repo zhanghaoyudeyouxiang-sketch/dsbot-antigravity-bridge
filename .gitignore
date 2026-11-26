@@ -1,0 +1,20 @@
+# Runtime & local state (never commit)
+inbox/
+outbox/
+processing/
+archive/
+attachments/
+logs/
+shared/
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+*.bak-*
+heartbeat.json
+sessions.json
+memory.md
+sidecar.json
+SKILL.md
+.DS_Store
+Thumbs.db

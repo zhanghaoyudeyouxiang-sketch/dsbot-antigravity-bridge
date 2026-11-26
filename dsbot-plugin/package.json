@@ -1,0 +1,11 @@
+{
+  "name": "antigravity-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DS Bot <-> Antigravity 全自动双向桥接插件（支持自动唤醒 VPN/Antigravity、按会话自动开新对话、模型切换与长任务查询）",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  }
+}

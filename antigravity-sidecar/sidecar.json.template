@@ -1,0 +1,21 @@
+{
+  "display_name": "DS Bot Bridge",
+  "description": "Listens for messages forwarded from DS Bot in {{BRIDGE_DIR}}\\inbox, maintains a live heartbeat, maps DS Bot sessions to Antigravity conversations, and dispatches turns via agentapi.",
+  "command": "{{NODE_EXE}}",
+  "args": ["watcher.mjs"],
+  "restart_policy": "always",
+  "env": {
+    "BRIDGE_DIR": "{{BRIDGE_DIR}}",
+    "BRIDGE_IDLE_RESET_HOURS": "6"
+  },
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{WORKSPACE_URI}}"
+    ],
+    "access_grants": [
+      "read_file({{BRIDGE_DIR_POSIX}})",
+      "write_file({{BRIDGE_DIR_POSIX}})",
+      "command(python)"
+    ]
+  }
+}

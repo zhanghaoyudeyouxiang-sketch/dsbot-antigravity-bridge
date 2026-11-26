@@ -1,0 +1,50 @@
+---
+name: dsbot-bridge
+description: >-
+  Handle automated messages forwarded from DS Bot via the local bridge folder
+  ({{BRIDGE_DIR}}). Use whenever a prompt asks
+  to process a DS Bot bridge message ID (msgId) or whenever the user asks to
+  read/reply to DS Bot bridge inbox messages.
+---
+
+# DS Bot Bridge Handler Skill
+
+When invoked by the `dsbot-bridge` Sidecar (or by the user) to handle a message from DS Bot, follow this exact procedure every time without skipping steps.
+
+## Bridge Paths
+
+- Base directory: `{{BRIDGE_DIR}}`
+- Processing/Inbox request files:
+  - `{{BRIDGE_DIR}}\processing\<msgId>.json`
+  - `{{BRIDGE_DIR}}\inbox\<msgId>.json`
+- Output reply file:
+  - Temporary file: `{{BRIDGE_DIR}}\outbox\<msgId>.tmp`
+  - Final atomic target: `{{BRIDGE_DIR}}\outbox\<msgId>.json`
+- Shared lightweight memory:
+  - `{{BRIDGE_DIR}}\memory.md`
+
+## Mandatory Execution Steps
+
+1. **Read the request JSON**:
+   - Read `processing\<msgId>.json` (or `inbox\<msgId>.json` if not yet moved).
+   - Extract `msgId`, `dsbotSessionId`, `text`, and `isFirstTurn`.
+2. **Load shared memory only when helpful (keep tokens low)**:
+   - On the first turn of a new conversation (`isFirstTurn: true`), briefly read `memory.md` if relevant to the request. Do not dump `memory.md` back to the user.
+3. **Solve the user's request thoroughly**:
+   - Use any needed Antigravity tools, file reads/writes, web search, or commands to produce a complete, helpful answer in Simplified Chinese (unless the user asked in another language).
+   - If the request includes `attachments` (staged under `{{BRIDGE_DIR}}\attachments\<msgId>\`), inspect them with `read_file` before answering.
+   - When returning **images or files (PDF, Word, Excel, PNG, etc.)** to the user:
+     - Save them under `{{WORKSPACE_DIR}}` (so DS Bot desktop and mobile can access them within workspace).
+     - Embed images inline in your Markdown reply using `![描述](<{{WORKSPACE_DIR_POSIX}}/...png>)` (use angle brackets `<...>` when paths contain spaces) and link files with `[文件名](<{{WORKSPACE_DIR_POSIX}}/...pdf>)`.
+     - Pass `--file "<绝对路径>|<简短说明>"` (repeatable) to `write_reply.py` so DS Bot renders native deliverable cards (preview/open on desktop, download on mobile).
+4. **Atomically write the reply to `outbox\<msgId>.json` (CRITICAL!)**:
+   - DS Bot is actively waiting on `outbox\<msgId>.json`! You MUST write the final reply there before finishing your turn.
+   - Write your complete Markdown answer cleanly into `{{BRIDGE_DIR}}\outbox\<msgId>.reply.md` using `write_file`, then run:
+     ```powershell
+     python "{{BRIDGE_DIR}}\write_reply.py" "<msgId>" "<dsbotSessionId>" [--file "<path>|<description>"]
+     ```
+     This helper automatically captures `ANTIGRAVITY_CONVERSATION_ID`, packages valid UTF-8 JSON (including optional `files`), atomically replaces `outbox\<msgId>.json`, and removes the temporary `.reply.md`.
+5. **Keep shared memory concise**:
+   - Only update `memory.md` if a genuinely important long-term fact, preference, or deliverable path was created.
+6. **Reply briefly in the Antigravity UI**:
+   - In your final response in this Antigravity conversation, briefly confirm that the reply for `<msgId>` has been written to `outbox\<msgId>.json` and include a concise summary so the user can review it when back at the desktop.
