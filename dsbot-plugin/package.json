@@ -3,7 +3,29 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "DS Bot <-> Antigravity 全自动双向桥接插件（支持自动唤醒 VPN/Antigravity、按会话自动开新对话、模型切换与长任务查询）",
+  "description": "DS Bot (Fei-Craft/DS-Bot) <-> Google Antigravity 全自动双向桥接插件（原生 Sidecar + agentapi，支持自动唤醒 VPN/Antigravity、按会话自动开新对话、模型切换与长任务查询）",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "ds-bot",
+    "cordis",
+    "antigravity",
+    "google-antigravity",
+    "sidecar",
+    "multi-agent"
+  ],
+  "homepage": "https://github.com/zhanghaoyudeyouxiang-sketch/dsbot-antigravity-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/zhanghaoyudeyouxiang-sketch/dsbot-antigravity-bridge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanghaoyudeyouxiang-sketch/dsbot-antigravity-bridge.git",
+    "directory": "dsbot-plugin"
+  },
+  "author": "zhanghaoyudeyouxiang-sketch",
+  "license": "Apache-2.0",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js"

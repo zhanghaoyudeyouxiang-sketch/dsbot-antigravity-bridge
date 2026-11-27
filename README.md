@@ -1,8 +1,30 @@
 # DS Bot ↔ Antigravity Bridge
 
-专为想在 DS Bot 中使用 **Google Antigravity**、又担心第三方 CLI 封号的用户设计：全原生内置 `Sidecar + agentapi`，非外部 CLI/OAuth 劫持，**零安全风险**。
+[![Built for DS Bot](https://img.shields.io/badge/Built%20for-Fei--Craft%2FDS--Bot-4D6BFE?logo=github)](https://github.com/Fei-Craft/DS-Bot)
+[![DeepSeek Harness Plugin](https://img.shields.io/badge/DeepSeek%20Harness-DSH%20Plugin-10B981)](https://github.com/deepseek-ai/deepseek-harness)
+[![Release](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/zhanghaoyudeyouxiang-sketch/dsbot-antigravity-bridge/releases/tag/v1.0.0)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+
+专为 [DS Bot (`Fei-Craft/DS-Bot`)](https://github.com/Fei-Craft/DS-Bot) 与 [DeepSeek Harness (`deepseek-ai/deepseek-harness`)](https://github.com/deepseek-ai/deepseek-harness) 打造的本地桥接插件：专为想在 DS Bot 中使用 **Google Antigravity**、又担心第三方 CLI 封号的用户设计，全原生内置 `Sidecar + agentapi`，非外部 CLI/OAuth 劫持，**零安全风险**。
 
 > **为什么安全可靠**：不走任何外部 CLI 模拟、不抓取浏览器 Cookie/OAuth、不做 UI 自动点击。完全通过 Antigravity 官方桌面端原生内置的 **`Sidecar + language_server agentapi`** 下发到真实 IDE 对话中执行，所有消息都在桌面客户端侧栏原生生成、**零安全风险**；交由 AI 探测环境并强制备份后安全安装。
+
+---
+
+## 与 DS Bot 的关系及方案对比
+
+本项目是构建在 **[DS Bot](https://github.com/Fei-Craft/DS-Bot)**（基于 **[DeepSeek Harness / DSH](https://github.com/deepseek-ai/deepseek-harness)** 插件体系）之上的第三方桥接扩展，由 **DS Bot 侧插件（`dsbot-plugin/`）** + **Antigravity 原生 Sidecar（`antigravity-sidecar/`）** + **Skill 与文件总线（`antigravity-skill/` & `bridge-runtime/`）** 组成。
+
+| 维度 | 本桥接插件（`dsbot-antigravity-bridge`） | DS Bot 原生 Local Agent（CLI / ACP） |
+|---|---|---|
+| **底层连接机制** | Antigravity 桌面端官方原生 `Sidecar + language_server agentapi` | 调用外部 `agy` CLI / ACP 协议 |
+| **对话落地位置** | 真实落地在本机 Antigravity IDE 桌面端对话侧栏，回到电脑可无缝接管 | 运行在无头 CLI / ACP 子进程会话中 |
+| **账号与风控模型** | 完全等价于本机正常使用 Antigravity 桌面端，无外部 CLI/OAuth 模拟风险 | 依赖本地 CLI 登录态与 ACP 协议兼容 |
+| **双向文件与交付物** | 支持 DS Bot 附件导出读取 + `write_reply.py --file` 原生交付卡片与内嵌图片 | 依赖 ACP 工具透传与模型目录适配 |
+| **DS Bot Token 消耗** | 在 `llm/stream` 拦截专属机器人请求，**零 DS Bot Token 消耗** | 走本地 Agent 路由，受限于对应路由上下文与工具配置 |
+| **专属运维与指令** | 内置 `/status`、`/wake`、`/vpn`、`/new`、`/pro`、`/flash`、`/check` | 跟随 DS Bot 通用会话设置 |
+
+> 如果你平时就在桌面端开着 Google Antigravity、希望在外出时通过 DS Bot 桌面端/手机端/群聊远程驱动家里的 Antigravity IDE（且回到电脑后能直接接着同一条对话看过程和代码改动），本桥接方案就是为此设计的。
 
 ---
 
